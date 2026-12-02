@@ -8,18 +8,18 @@ class Triangle(
     val a: Double,
     val b: Double,
     val c: Double
-) {
+) : Shape("Triangle") {
     init {
-        println("Triangle created with [$a, $b, $c]")
+        println("$name created with [$a, $b, $c]")
     }
 
-    fun area(): Double {
+    override fun area(): Double {
         val s = perimeter() / 2.0
 
         return sqrt(s * ((s - a) * (s - b) * (s - c)))
     }
 
-    fun perimeter() = a + b + c
+    override fun perimeter() = a + b + c
 
     fun angleA() = acos((b.pow(2) + c.pow(2) - a.pow(2)) / (2.0 * b * c)) * (180 / Math.PI)
 
@@ -28,6 +28,6 @@ class Triangle(
     fun angleC() = acos((a.pow(2) + b.pow(2) - c.pow(2)) / (2.0 * a * b)) * (180 / Math.PI)
 
     override fun toString(): String {
-        return "Triangle(a=$a, b=$b, c=$c)"
+        return "$name (a=$a, b=$b, c=$c)"
     }
 }
