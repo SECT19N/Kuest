@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.5.0-RC2"
+    kotlin("jvm") version "2.5.0"
 }
 
 group = "dev.section"
@@ -10,6 +10,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     testImplementation(kotlin("test"))
 }
 
