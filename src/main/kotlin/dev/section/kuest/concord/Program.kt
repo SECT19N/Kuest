@@ -27,13 +27,11 @@ private fun show(title: String, user: User, account: Account) {
 fun main() {
     val me = User("section4617", "Section", false)
 
-    val euroDollars: Asset = Coin("eusd", "EuroDollars", 1.0, "EUSD", 0.0)
     val usdt: Asset = Coin("usdt", "USD Tether", 1.0, "USDT", 0.0)
     val dragon: Asset = Nft("nft-dragon-7", "Ember Dragon", 250.0, "Drakes", "7", Rarity.LEGENDARY)
     val unlisted: Asset = Coin("doge", "Dogecoin", 0.1, "DOGE", 0.8)
 
     val okx = Market("OKX", 0.5, setOf(AssetType.COIN, AssetType.NFT)).also {
-        it.list(euroDollars)
         it.list(usdt)
         it.list(dragon)
     }
@@ -55,7 +53,6 @@ fun main() {
 
     println("\n== Buying ==")
     step("buy 1000 USDT", okx.buy(myOkx, usdt, 1_000.0))
-    step("buy 500 EUSD", okx.buy(myOkx, euroDollars, 500.0))
     step("buy the Ember Dragon NFT", okx.buy(myOkx, dragon, 1.0))
     step("buy 2 of an NFT (must be 1)", okx.buy(myOkx, dragon, 2.0))
     step("buy 0 USDT", okx.buy(myOkx, usdt, 0.0))
