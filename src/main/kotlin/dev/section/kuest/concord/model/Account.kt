@@ -21,14 +21,14 @@ class Account(
     }
 
     fun deposit(amount: Double): Result<Unit> {
-        if (amount <= 0 || user.bank < amount) return Result.failure(IllegalStateException("Not enough bank money"))
+        if (!amount.isFinite() || amount <= 0 || user.bank < amount) return Result.failure(IllegalStateException("Not enough bank money"))
         user.bank -= amount
         cash += amount
         return Result.success(Unit)
     }
 
     fun withdraw(amount: Double): Result<Unit> {
-        if (amount <= 0 || cash < amount) return Result.failure(IllegalStateException("Not enough balance"))
+        if (!amount.isFinite() || amount <= 0 || cash < amount) return Result.failure(IllegalStateException("Not enough balance"))
         cash -= amount
         user.bank += amount
         return Result.success(Unit)

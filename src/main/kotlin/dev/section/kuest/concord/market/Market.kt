@@ -27,6 +27,8 @@ class Market(
     }
 
     fun openAccount(user: User, startingCash: Double): Account {
+        require(user.id !in accounts) { "${user.name} already has an account on $name" }
+
         val account = Account(user, this, startingCash)
         accounts[user.id] = account
         user.accounts[name] = account
